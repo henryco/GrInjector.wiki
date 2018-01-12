@@ -21,7 +21,7 @@ public final class SomeMainClass {
 
 <br>
 
-### Injection
+### Dependency recipients
 To comply with the control inversion, that where it is necessary to introduce dependence should indicate where these dependencies are created and processed - in the module. For this, the annotation has fields: 
 ```java 
 Class<?>[] targets() default {};           // eg. {ClassA.class, ClassB.class, ClaccC.class}
@@ -65,3 +65,6 @@ String[] componentsRootPath() default {};
 ### Singletons
 To make the necessary component (or bean) a singleton, it's enough to mark it with `@Singleton` annotation and its instance will be created only once.
 
+<br>
+
+### Injection
