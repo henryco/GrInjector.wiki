@@ -60,7 +60,6 @@ Class<?>[] components() default {};
 Class<?>[] componentsRootClass() default {};
 String[] componentsRootPath() default {};
 ```
-
 <br>
 
 ### Singletons
