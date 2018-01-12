@@ -61,6 +61,8 @@ Class<?>[] componentsRootClass() default {};
 String[] componentsRootPath() default {};
 ```
 
+<br>
+
 ### Singletons
 To make the necessary component (or bean) a singleton, it's enough to mark it with `@Singleton` annotation and its instance will be created only once.
 
