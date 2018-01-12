@@ -16,7 +16,25 @@ Class<?>[] targets() default {};           // eg. {ClassA.class, ClassB.class, C
 Class<?>[] targetsRootClass() default {};  // eg. net.henryco.some.package.SomeClass.class
 String[] targetsRootPath() default {};     // eg. "net.henryco.some.package"
 ```
+Instead of the fields listed above, you can use the `@TargetInterface` annotation which should note the interface in which dependency recipients are specified. The class of this interface should be passed to the module in the @Module annotation through its `targets` field. In order to specify the dependency receiver(s) in the interface, you should create a method marked with an @Inject annotation, in which case the recipients (targets) well be arguments of this method. The number of methods, as well as their names, do not matter.
+An example of such an interface below.
+```java
+@TargetInterface
+public interface ExampleTargetInterface {
+
+	@Inject void inject(
+		SomeControllerA target1,
+		SomeControllerB target2
+		// .
+		// .
+		// .
+		// Other targets
+	);
+}
+```
+
 <br>
+
 
 #### Providing dependencies (beans)
 To create your own bean, simply create a method in the module and mark it with `@Provide` annotation. Such a method can have arguments - dependencies that will be automatically provided to it. To create your own bean, just create a method in the module and mark it with `@Provide` annotation. Such a method can have arguments - dependencies that will be automatically created or found and provided to it. You should be careful to avoid self injecting otherwise you will fall into an infinite loop of recursive self-instancing.
