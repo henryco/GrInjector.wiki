@@ -1,2 +1,0 @@
-# GrInjector wiki main page.
-
