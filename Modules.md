@@ -13,6 +13,7 @@ Class<?>[] components() default {};
 Class<?>[] componentsRootClass() default {};
 String[] componentsRootPath() default {};
 ```
+<br>
 
 #### Injection
 To comply with the control inversion, that where it is necessary to introduce dependence should indicate where these dependencies are created and processed - in the module. For this, the annotation has fields: 
