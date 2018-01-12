@@ -68,3 +68,62 @@ To make the necessary component (or bean) a singleton, it's enough to mark it wi
 <br>
 
 ### Injection
+`GrInjector` library allows dependency injection via `FIELD`, `SETTER` or `CONSTRUCTOR`, you just need to add an `@Inject` annotation and library will resolve required instance by type or name, automatically. Pay attention, that injection via `CONSTRUCTOR` works only with components, that's because components are created and stored in a dependency container, in other cases for injection you should add target class to module and then call the static method `GrInjector.inject()` in that class, also you can just get single component by calling method `<T> T getComponent(...);`. All example shown in listing below.
+
+```java
+@Module(targets = {SomeController.class})
+public class SomeModule {
+	// Beans and components here
+}
+
+@Singleton
+@Component("some_comp")
+public class SomeComponent {
+       
+        private final Sting abc;
+        
+        @Inject // By constructor
+        public SomeComponent(String text) {
+                this.abc = text;
+        }
+}
+
+public class SomeController {
+
+        // By field, resolved by name
+	@Inject("some_comp") 	
+	private SomeComponent comp;
+
+	private float someValue;
+
+	public SomeController() {
+		init();
+	}
+
+	private void init() {
+                
+                // Inject via @Inject annotations
+		GrInjector.inject(this);
+
+                // Get component manually from dependency container
+                OtherComponent other = GrInjector.getComponent("component_name");
+		
+                // some code
+	}
+
+	@Inject // By Setter, resolved by type
+	public void setSomeValue(float someValue) {
+		this.someValue = someValue;
+	}
+
+}
+
+public class SomeMain {
+        public static void main(String[] args) {
+                GrInjector.addModules(SomeModule.class);
+		SomeController controller = new SomeController();
+		
+                // some code
+	}
+}
+```
