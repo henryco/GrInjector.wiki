@@ -20,6 +20,7 @@ String[] targetsRootPath() default {};     // eg. "net.henryco.some.package"
 
 #### Providing dependencies (beans)
 To create your own bean, simply create a method in the module and mark it with '@Provide' annotation. Such a method can have arguments - dependencies that will be automatically provided to it. To create your own bean, just create a method in the module and mark it with '@Provide' annotation. Such a method can have arguments - dependencies that will be automatically created or found and provided to it. You should be careful to avoid self injecting otherwise you will fall into an infinite loop of recursive self-instancing.
+
 <br>
 
 #### Components binding
