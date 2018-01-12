@@ -1,4 +1,4 @@
-#### Module declaration
+### Module declaration
 The first thing you should know is that the dependency injector needs to declare at least one root module. In order to declare a class a module, it's enough just to add the `@Module` annotation. Modules can also include other modules and get dependencies on them, for this case annotation has field: 
 `Class<?>[] include() default {}; `
 
@@ -19,8 +19,9 @@ public final class SomeMainClass {
 }
 ```
 
+<br>
 
-#### Injection
+### Injection
 To comply with the control inversion, that where it is necessary to introduce dependence should indicate where these dependencies are created and processed - in the module. For this, the annotation has fields: 
 ```java 
 Class<?>[] targets() default {};           // eg. {ClassA.class, ClassB.class, ClaccC.class}
@@ -47,12 +48,12 @@ public interface ExampleTargetInterface {
 <br>
 
 
-#### Providing dependencies (beans)
+### Providing dependencies (beans)
 To create your own bean, simply create a method in the module and mark it with `@Provide` annotation. Such a method can have arguments - dependencies that will be automatically provided to it. To create your own bean, just create a method in the module and mark it with `@Provide` annotation. Such a method can have arguments - dependencies that will be automatically created or found and provided to it. You should be careful to avoid self injecting otherwise you will fall into an infinite loop of recursive self-instancing.
 
 <br>
 
-#### Components binding
+### Components binding
 Components are like beans that already defined outside the module (and also can be can be marked with `@Singleton`). GrInjector allows you to automatically create and link components and provide them required dependencies. For this, the class component should be marked with the `@Component` annotation, and added to the module. For this case, `@Module` annotation has the following fields:
 ```java
 Class<?>[] components() default {};
