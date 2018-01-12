@@ -7,6 +7,17 @@ The first thing you should know is that the dependency injector needs to declare
 ![](https://raw.githubusercontent.com/henryco/GrInjector/master/DOC/Screenshot%20from%202018-01-12%2015-21-03.png)
 
 <br> 
+The necessary module, before it will be used, should be added to the main library of dependencies of the library via static method call `GrInjector.addModules()` as example is shown below.
+
+```java
+public final class SomeMainClass {
+
+	public static void main(String[] args) {
+		GrInjector.addModules(ModuleGA.class);
+		//Some application code below
+	}
+}
+```
 
 
 #### Injection
