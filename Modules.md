@@ -19,5 +19,6 @@ Class<?>[] targetsRootClass() default {};  // eg. net.henryco.some.package.SomeC
 String[] targetsRootPath() default {};     // eg. "net.henryco.some.package"
 ```
 
+
 ##### Example module class
 ![](https://raw.githubusercontent.com/henryco/GrInjector/master/DOC/Screenshot%20from%202018-01-12%2015-21-03.png)
