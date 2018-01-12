@@ -24,7 +24,7 @@ To create your own bean, simply create a method in the module and mark it with `
 <br>
 
 #### Components binding
-Components are like beans that already defined outside the module. GrInjector allows you to automatically create and link components and provide them required dependencies. For this, the class component should be marked with the `@Component` annotation, and added to the module. For this case, `@Module` annotation has the following fields:
+Components are like beans that already defined outside the module (and also can be can be marked with `@Singleton`). GrInjector allows you to automatically create and link components and provide them required dependencies. For this, the class component should be marked with the `@Component` annotation, and added to the module. For this case, `@Module` annotation has the following fields:
 ```java
 Class<?>[] components() default {};
 Class<?>[] componentsRootClass() default {};
