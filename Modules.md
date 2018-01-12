@@ -68,7 +68,7 @@ To make the necessary component (or bean) a singleton, it's enough to mark it wi
 <br>
 
 ### Injection
-`GrInjector` library allows dependency injection via `FIELD`, `SETTER` or `CONSTRUCTOR`, you just need to add an `@Inject` annotation and library will resolve required instance by type or name, automatically. Pay attention, that injection via `CONSTRUCTOR` works only with components, that's because components are created and stored in a dependency container, in other cases for injection you should add target class to module and then call the static method `GrInjector.inject()` in that class, also you can just get single component by calling method `<T> T getComponent(...);`. All example shown in listing below.
+`GrInjector` library allows dependency injection via `FIELD`, `SETTER` or `CONSTRUCTOR`, you just need to add an `@Inject` annotation and library will resolve required instance by type or name, automatically. Pay attention, that injection via `CONSTRUCTOR` works only with components, that's because components are created and stored in a dependency container, in other cases for injection you should add target class to module and then call the static method `GrInjector.inject()` in that class, also you can just get single component by calling method `GrInjector.getComponent(...);`. All example shown in listing below.
 
 ```java
 @Module(targets = {SomeController.class})
