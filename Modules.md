@@ -1,3 +1,14 @@
+### Annotations
+The whole project contains a small number of annotations:
+* `@Component`
+* `@Inject`
+* `@Module`
+* `@Provide`
+* `@Singleton`
+* `@TargetInterface`
+each of them will be described below.
+<br>
+
 ### Module declaration
 The first thing you should know is that the dependency injector needs to declare at least one root module. In order to declare a class a module, it's enough just to add the `@Module` annotation. Modules can also include other modules and get dependencies on them, for this case annotation has field: 
 `Class<?>[] include() default {}; `
