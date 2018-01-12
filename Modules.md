@@ -16,11 +16,11 @@ Class<?>[] targets() default {};           // eg. {ClassA.class, ClassB.class, C
 Class<?>[] targetsRootClass() default {};  // eg. net.henryco.some.package.SomeClass.class
 String[] targetsRootPath() default {};     // eg. "net.henryco.some.package"
 ```
-
+<br>
 
 #### Providing dependencies (beans)
 To create your own bean, simply create a method in the module and mark it with '@Provide' annotation. Such a method can have arguments - dependencies that will be automatically provided to it. To create your own bean, just create a method in the module and mark it with '@Provide' annotation. Such a method can have arguments - dependencies that will be automatically created or found and provided to it. You should be careful to avoid self injecting otherwise you will fall into an infinite loop of recursive self-instancing.
-&nbsp;
+<br>
 
 #### Components binding
 Components are like beans that already defined outside the module. GrInjector allows you to automatically create and link components and provide them required dependencies. For this, the class component should be marked with the `@Component` annotation, and added to the module. For this case, `@Module` annotation has the following fields:
