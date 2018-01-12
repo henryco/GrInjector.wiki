@@ -15,7 +15,6 @@ Class<?>[] components() default {};
 Class<?>[] componentsRootClass() default {};
 String[] componentsRootPath() default {};
 ```
-<br>
 
 #### Injection
 To comply with the control inversion, that where it is necessary to introduce dependence should indicate where these dependencies are created and processed - in the module. For this, the annotation has fields: 
@@ -24,4 +23,3 @@ Class<?>[] targets() default {};           // eg. {ClassA.class, ClassB.class, C
 Class<?>[] targetsRootClass() default {};  // eg. net.henryco.some.package.SomeClass.class
 String[] targetsRootPath() default {};     // eg. "net.henryco.some.package"
 ```
-<br>
