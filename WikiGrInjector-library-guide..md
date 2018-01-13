@@ -1,6 +1,3 @@
-# GrInjector library guide.
-<br>
-
 ### About
 *GrInjector* is simple reflective dependency injector for Java and Android that provides from the box all functionality you may need. The whole user part of library contains a small number of annotations:
 * `@Component`
