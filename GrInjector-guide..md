@@ -41,7 +41,7 @@ Class<?>[] targets() default {};           // eg. {ClassA.class, ClassB.class, C
 Class<?>[] targetsRootClass() default {};  // eg. net.henryco.some.package.SomeClass.class
 String[] targetsRootPath() default {};     // eg. "net.henryco.some.package"
 ```
-Instead of the fields listed above, you can use the `@TargetInterface` annotation which should note the interface in which dependency recipients are specified. The class of this interface should be passed to the module in the `@Module` annotation through its `targets` field. In order to specify the dependency receiver(s) in the interface, you should create a method marked with an `@Inject` annotation, in which case the recipients (targets) well be arguments of this method. The number of methods, as well as their names, do not matter.
+Instead of the fields listed above, you can use the `@TargetInterface` annotation which should note the interface in which dependency recipients are specified. The class of this interface should be passed to the module in the `@Module` annotation through its `targets` field. In order to specify the dependency receiver(s) in the interface, you should create a method marked with an `@Inject` annotation, in which case the recipients (targets) well be arguments of this method. The number of methods, as well as their names, doesn't matter.
 An example of such an interface below.
 ```java
 @TargetInterface
