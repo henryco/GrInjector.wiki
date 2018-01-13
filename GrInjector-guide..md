@@ -66,6 +66,7 @@ To create your own bean, simply create a method in the module and mark it with `
 ```java
 @Module(targets = {SomeTarget.class})
 public final class SomeModule {
+
         @Provide
         public String provideNumberString(Long number) {
                 return "number: " + number.toString();
