@@ -63,6 +63,12 @@ public interface ExampleTargetInterface {
 
 ### Providing dependencies (beans)
 To create your own bean, simply create a method in the module and mark it with `@Provide` annotation. Such a method can have arguments - dependencies that will be automatically provided to it. You should be careful to avoid self injecting otherwise you will fall into an infinite loop of recursive self-instancing.
+```java
+        @Provide
+        public String provideNumberString(Long number) {
+                return "number: " + number.toString();
+        }
+```
 
 <br>
 
