@@ -95,6 +95,26 @@ To make the necessary component (or bean) a singleton, it's enough to mark it wi
 
 <br>
 
+### Custom IClassFinder implementation
+Sometimes there is a need to use own implementation of the class search engine, since the standard implementation is not able to find classes in extraneous jar's. In this case, the library contains the interface IClassFinder, the implementation of which should be passed to the method:
+
+```java
+GrInjector.addModules(IClassFinder imp, Class<?>[] modules);
+
+```
+IClassFinder interface contains only one method which means that you can use a lambda expression:
+```java
+package com.github.henryco.injector.meta.resolver;
+import java.util.List;
+
+@functionalinterface 
+public interface IClassFinder {
+	List<Class<?>> getClassesForPackage(String pckgname) throws ClassNotFoundException;
+}
+```
+
+<br>
+
 ### Code example
 
 ```java
